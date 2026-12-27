@@ -1,6 +1,6 @@
 # DecombUCF for AviSynth+
 
-コーミングの残ったコマを見つけ、きれいなほうのフィールドだけから作り直す AviSynth+ プラグインです。スクリプト関数 `DecombUCF` v3.13 と、それが使う外部プラグインを 1 つの DLL にまとめ、マルチスレッドで動くようにしました。
+コーミングの残ったコマを見つけ、きれいなほうのフィールドだけから作り直す AviSynth+ プラグインです。「ちょっとだけ」氏（tyottoenc）のスクリプト関数 [DecombUCF](http://tyottoenc.blog.fc2.com/blog-entry-9.html) v3.13 と、それが使う外部プラグインを 1 つの DLL にまとめ、マルチスレッドで動くようにしました。
 
 `Prefetch` を付けても、途中から再生しても、逆順に読んでも、出力は変わりません。
 
@@ -99,11 +99,13 @@ GPL v2 またはそれ以降です(`LICENSE`)。次のソースを取り込み�
 - TMM2 — OKA Motofumi(元の TMM は Kevin Stone)
 - VariableBlur — Tonny Petersen、Kevin Stone
 
-元のスクリプト関数 `DecombUCF` の作者は分かっていません。ご存じの方は Issues で教えてください。どれも原作者による版ではないので、不具合はこのリポジトリへお知らせください。
+元の `DecombUCF` は「ちょっとだけ」氏が 2015 年に[ブログ](http://tyottoenc.blog.fc2.com/blog-entry-9.html)で公開したスクリプト関数です。このプラグインは、TMM の代わりに TMM2 を使うよう変えた版をもとにしています。
+
+どれも原作者による版ではないので、不具合はこのリポジトリへお知らせください。
 
 # English
 
-An AviSynth+ plugin that finds frames with leftover combing and rebuilds them from whichever field is cleaner. It packs the script function `DecombUCF` v3.13 and the external plugins it uses (nnedi3, TDeint, TMM2, FieldDiff, VariableBlur) into one DLL and makes it work with multithreading. The output does not depend on `Prefetch` or on the order in which frames are requested.
+An AviSynth+ plugin that finds frames with leftover combing and rebuilds them from whichever field is cleaner. It packs the script function [DecombUCF](http://tyottoenc.blog.fc2.com/blog-entry-9.html) v3.13 by tyottoenc and the external plugins it uses (nnedi3, TDeint, TMM2, FieldDiff, VariableBlur) into one DLL and makes it work with multithreading. The output does not depend on `Prefetch` or on the order in which frames are requested.
 
 Unpack the zip from [Releases](https://github.com/DeepRegular/DecombUCF/releases) and copy `x64/DecombUCF.dll` to `plugins64+`.
 
@@ -121,4 +123,4 @@ Prefetch(4)
 - In those tests it ran 1.4 to 2.8 times as fast as the script function on one thread, and about 8 times as fast with `Prefetch(4)` when every frame had to be rebuilt.
 - Tested under Wine, not yet on a real Windows machine.
 
-Licensed under GPL-2.0-or-later. The author of the original script function is not known to us; please open an issue if you can tell. This is not a release by any of the original authors.
+Licensed under GPL-2.0-or-later. The original `DecombUCF` script function was published by tyottoenc on [their blog](http://tyottoenc.blog.fc2.com/blog-entry-9.html) in 2015; the plugin follows a variant that uses TMM2 in place of TMM. This is not a release by any of the original authors.
