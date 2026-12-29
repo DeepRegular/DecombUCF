@@ -512,7 +512,8 @@ AVSValue __cdecl Create(AVSValue args, void*, IScriptEnvironment* env)
   clip = env->Invoke("InternalCache", clip).AsClip();
   clip->SetCacheHints(CACHE_SET_MIN_CAPACITY, std::max(args[FRAME_CACHE].AsInt(10), 16));
 
-  const Kernels& k = (env->GetCPUFlags() & CPUF_AVX2) ? kernels_avx2 : kernels_sse2;
+  const int cpu = env->GetCPUFlags();
+  const Kernels& k = cpu & CPUF_AVX2 ? kernels_avx2 : cpu & CPUF_AVX ? kernels_avx : cpu & CPUF_SSE4_1 ? kernels_sse41 : kernels_sse2;
   Shared shared = std::make_shared<Common>(clip, s, k, env);
   PClip nr = debug == 2 || debug == 3 || debug == 4 || debug == 5 ? clip
     : noise_filter(clip, shared, args[NR].AsString("NOOP()"), debug != 6, env);

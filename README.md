@@ -74,7 +74,7 @@ ScriptClip("""Subtitle(String(CFieldDiff(nt=0, chroma=true)))""")
 
 ## 元の関数との一致
 
-`CFieldDiff` を直した TIVTC で動かした元の関数と全コマを比べ、`chroma`・`th_mode`・各閾値・`nr`・`debug`、パリティ、YV12/YV16/YV24 を変えても 1 ビットも違いませんでした。SSE2 だけ、SSE4.1 までに制限したときも、同じ制限をかけた元の関数と一致します。
+`CFieldDiff` を直した TIVTC で動かした元の関数と全コマを比べ、`chroma`・`th_mode`・各閾値・`nr`・`debug`、パリティ、YV12/YV16/YV24 を変えても 1 ビットも違いませんでした。SSE2 だけ、SSE4.1 までに制限したときも、同じ制限をかけた元の関数と一致します。判定用の計算には SSE2・SSE4.1・AVX・AVX2 の処理があり、CPU に合わせて自動で選びます。
 
 違うのは次の点です。
 

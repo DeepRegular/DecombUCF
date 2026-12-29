@@ -2,7 +2,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// The inner loops, compiled twice (kernels_sse2.cpp and kernels_avx2.cpp).
+// The inner loops, compiled once for each instruction set (kernels_sse2.cpp and so on).
 struct Kernels
 {
   // CFieldDiff(nt=0) of one plane, times 6
@@ -29,4 +29,6 @@ struct Kernels
 };
 
 extern const Kernels kernels_sse2;
+extern const Kernels kernels_sse41;
+extern const Kernels kernels_avx;
 extern const Kernels kernels_avx2;
